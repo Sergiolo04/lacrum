@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Lacrum ---
+.env
+# --- Node / Next.js (aplicaciones/panel) ---
+node_modules/
+.next/
+# --- Cachés de herramientas ---
+.ruff_cache/
+.pytest_cache/
+# --- Editores y sistema ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
