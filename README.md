@@ -1,4 +1,5 @@
 # Lacrum
+[![ci](https://github.com/Sergiolo04/lacrum/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergiolo04/lacrum/actions/workflows/ci.yml)
 
 Agentes transaccionales gobernados para procesos empresariales. Lacrum se
 sitúa entre los agentes de IA y los sistemas de la empresa como una pasarela
