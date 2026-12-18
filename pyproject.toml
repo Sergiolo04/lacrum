@@ -1,0 +1,51 @@
+# lacrum/pyproject.toml: raíz del workspace. No es un paquete instalable.
+[project]
+name = "lacrum"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+       "ruff",
+       "pyright",
+       "pytest",
+       "pytest-asyncio",
+       "hypothesis",
+       "testcontainers[postgres]",
+       "import-linter",
+       "pre-commit",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["aplicaciones/*", "paquetes/*", "conectores/*"]
+exclude = ["aplicaciones/panel"]                           # el panel es Node, no Python
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["prototipos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "T20"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+exclude = ["prototipos", "**/node_modules", "**/.venv"]
+
+[tool.pytest.ini_options]
+python_files = ["prueba_*.py"]
+python_classes = ["Prueba*"]
+python_functions = ["prueba_*"]
+testpaths = ["aplicaciones", "paquetes", "conectores", "politicas"]
+asyncio_mode = "auto"
+markers = [
+       "integracion: necesita Docker",
+       "caos: inyecta fallos con Toxiproxy",
+       "lento: muchas ejecuciones; siempre junto a integracion",
+]
+addopts = "-m 'not integracion and not caos' --import-mode=importlib"
