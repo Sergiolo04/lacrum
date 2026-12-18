@@ -1,0 +1,89 @@
+# .github/workflows/ci.yml
+name: ci
+
+# Cuándo actuar: en cada PR y en cada cambio que entre en main
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Si subes otro cambio al mismo PR, cancela la revisión anterior
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Trabajo 1: el título del PR sigue el formato "tipo: descripción"
+  titulo-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          requireScope: false
+          subjectPattern: ^[a-záéíóúñ0-9].+$
+          types: |
+            feat
+            fix
+            refactor
+            perf
+            test
+            docs
+            build
+            ci
+            chore
+          scopes: |
+            nucleo
+            pasarela
+            ejecutor
+            agentes
+            api
+            panel
+            sdk
+            txbench
+            conectores
+            novatrade
+            contratos
+            politicas
+            config
+            experimentos
+            prototipos
+            ci
+
+  # Trabajo 2: estilo (Ruff)
+  estilo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.13", enable-cache: true}
+      - run: uv lock --check
+      - run: uv sync --all-packages --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      # F4: - run: uv run lint-imports
+      # F11: - run: uv run txbench validar
+
+  # Trabajo 3: tipos (Pyright)
+  tipos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.13", enable-cache: true}
+      - run: uv sync --all-packages --locked
+      - run: uv run pyright
+
+  # Trabajo 4: pruebas (pytest)
+  pruebas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.13", enable-cache: true}
+      - run: uv sync --all-packages --locked
+      - run: uv run pytest
+      # F6: - run: uv run pytest -m integracion   (Testcontainers)
+  # F10: aquí va el trabajo panel
