@@ -1,0 +1,7 @@
+# .gitleaks.toml
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Valores de desarrollo de ejemplo: solo sirven en local"
+paths = ['''^\.env\.example$''', '''^config/postgres/iniciar\.sql$''']
