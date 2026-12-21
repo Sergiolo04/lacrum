@@ -1,0 +1,9 @@
+# config/litellm.yaml (mínimo para F1; F9 añade barato, local y los límites de gasto)
+model_list:
+  - model_name: base
+    litellm_params:
+      model: "openai/gpt-4o-mini"
+      api_key: os.environ/OPENAI_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEYgit add config/litellm.yaml
