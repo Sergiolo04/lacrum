@@ -6,4 +6,4 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
 
 general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEYgit add config/litellm.yaml
+  master_key: os.environ/LITELLM_MASTER_KEY
