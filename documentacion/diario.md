@@ -29,3 +29,9 @@ horas · hecho · problemas · decisiones · siguiente. Presupuesto: unas 3 h al
 - Problemas: ninguno.
 - Decisiones: ninguna.
 - Siguiente: empezar F1, los prototipos de aprendizaje (lun 21 dic).
+
+## 21 dic
+- **Horas:** 3h
+- **Hecho:** plantilla de prototipos y LiteLLM con el alias `base`; P1 de salida estructurada (10/10).
+- **Problemas:** la master key de LiteLLM rota en el YAML; `uv add` lanzado desde la raíz; `uv init --app` creaba un paquete (hace falta `--no-package`); Pylance en modo estricto sobre los prototipos.
+- **Siguiente paso:** P1b, comparar el modelo remoto con `qwen3:8b`.
