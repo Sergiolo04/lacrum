@@ -77,6 +77,14 @@ del primero. Las respuestas truncadas se contabilizan como fallos.
   a una muestra reducida y a dos entornos de ejecución diferentes,
   por lo que no permiten establecer conclusiones generales.
 
+- Qwen3:8b ocupó 6,2 GB de memoria y se ejecutó al 100 % en la GPU
+  (medido con `ollama ps`).
+
+- Con esta configuración, no usaría el modelo local para escrituras, y
+  tampoco para lecturas que dependan de importes: solo acertó 1 de 8. En
+  los demás devolvió `null` o se cortó antes de terminar. Antes de
+  descartarlo habría que probar a ajustar el esquema o el prompt.
+
 ## Qué usaré en Lacrum
 
 - F6: validación estructural y comprobación de precondiciones antes de
