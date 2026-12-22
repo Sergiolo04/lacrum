@@ -1,0 +1,17 @@
+[project]
+name = "p02-herramientas-a-mano"
+version = "0.1.0"
+description = "P2: bucle de tool calling escrito a mano"
+requires-python = ">=3.13"
+dependencies = ["openai>=3.74.1", "pydantic>=2.14.4"]
+
+[dependency-groups]
+dev = ["pyright>=1.1.414", "pytest>=9.2.0", "ruff>=0.17.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
